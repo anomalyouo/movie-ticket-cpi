@@ -50,6 +50,9 @@ th, td { padding: 10px 16px; text-align: left; white-space: nowrap; border-botto
 th { font-size: 14px; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 
+.delete { height: 36px; color: #b3261e; background: transparent; border-color: #b3261e; }
+.delete:hover { color: #fff; background: #b3261e; }
+
 /* 台灣習慣：漲用紅色、跌用綠色 */
 .up, #log.error { color: #b3261e; }
 .down { color: #17663a; }

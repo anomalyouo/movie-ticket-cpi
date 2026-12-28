@@ -1,4 +1,4 @@
-// app.js：Express 後端，提供查詢與新增票價的 Web API
+// app.js：Express 後端，提供查詢、新增與刪除票價的 Web API
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -81,6 +81,27 @@ app.post('/api/insert', (req, res) => {
       }
       res.send('新增成功');
     });
+  });
+});
+
+// DELETE /api/prices/:id：刪除一筆票價，回傳純文字訊息
+app.delete('/api/prices/:id', (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).send('編號不正確');
+  }
+
+  // 一定要有 WHERE，否則會刪掉整張表的資料
+  // 這裡用 function 而不是箭頭函式，才能用 this.changes 取得刪除的筆數
+  db.run('DELETE FROM ticket_prices WHERE id = ?', [id], function (err) {
+    if (err) {
+      console.error(err.message);
+      return res.status(500).send('伺服器發生錯誤');
+    }
+    if (this.changes === 0) {
+      return res.status(404).send('找不到這筆紀錄');
+    }
+    res.send('刪除成功');
   });
 });
 

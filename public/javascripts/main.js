@@ -42,6 +42,17 @@ function showTable(rows) {
       addText(tr, 'td', formatChange(prev, row.price), `num ${changeClass(prev, row.price)}`);
     }
     lastPrice[row.item_name] = row.price;
+
+    // 每一列最後放刪除按鈕
+    const td = document.createElement('td');
+    td.className = 'num';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'delete';
+    button.textContent = '刪除';
+    button.addEventListener('click', () => deleteRow(row));
+    td.appendChild(button);
+    tr.appendChild(td);
     tbody.appendChild(tr);
   }
   $('count').textContent = rows.length ? `共 ${rows.length} 筆` : '找不到符合的紀錄';
@@ -112,6 +123,22 @@ $('price_form').addEventListener('submit', async (e) => {
     $('log').className = 'error';
   }
 });
+
+// 刪除一筆票價
+async function deleteRow(row) {
+  const message = `確定要刪除這筆紀錄嗎？\n${row.date} ${row.item_name} ${row.price} 元`;
+  if (!confirm(message)) return; // 按「取消」就不刪除
+
+  try {
+    const res = await fetch(`/api/prices/${row.id}`, { method: 'DELETE' });
+    const text = await res.text();
+    $('keyword').value = '';
+    await loadAll(); // 重新讀取，漲幅也會重新計算
+    $('count').textContent = `${text}，${$('count').textContent}`;
+  } catch (err) {
+    $('count').textContent = '無法連線到伺服器';
+  }
+}
 
 // 查詢
 $('search_form').addEventListener('submit', async (e) => {
