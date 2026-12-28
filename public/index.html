@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電影票價觀測站</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>電影票價觀測站</h1>
+    <p>記錄每次看電影的票價，算出屬於自己的通膨率。</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>票價漲幅</h2>
+      <ul id="summary"></ul>
+    </section>
+
+    <section>
+      <h2>新增票價</h2>
+      <form id="price_form">
+        <label>日期
+          <input type="date" id="date" required>
+        </label>
+        <label>商品名稱
+          <input type="text" id="item_name" list="item_list" placeholder="例如：台中大遠百威秀 2D 全票" required>
+        </label>
+        <datalist id="item_list"></datalist>
+        <label>價格（元）
+          <input type="number" id="price" min="1" step="1" required>
+        </label>
+        <button type="submit">新增</button>
+      </form>
+      <p id="log" role="status"></p>
+    </section>
+
+    <section>
+      <h2>歷史紀錄</h2>
+      <form id="search_form">
+        <label>搜尋商品名稱
+          <input type="search" id="keyword" placeholder="例如：3D">
+        </label>
+        <button type="submit">查詢</button>
+        <button type="button" id="show_all">顯示全部</button>
+      </form>
+      <div class="table_wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>商品名稱</th>
+              <th class="num">價格</th>
+              <th class="num">與前次相比</th>
+            </tr>
+          </thead>
+          <tbody id="price_table"></tbody>
+        </table>
+      </div>
+      <p id="count"></p>
+    </section>
+  </main>
+
+  <script src="/javascripts/main.js"></script>
+</body>
+
+</html>
